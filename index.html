@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lixer.LoL</title>
+    <!-- Multiple Font Options Imported -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b0e;
+            --accent-color: #a855f7;
+            --text-color: #ffffff;
+            --card-bg: rgba(14, 14, 19, 0.75);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --badge-bg: rgba(255, 255, 255, 0.03);
+            --font-family: 'Plus Jakarta Sans', sans-serif;
+            --card-opacity: 0.75;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 20%, var(--accent-color) 0%, transparent 60%);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes floatEffect {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.25); }
+            50% { box-shadow: 0 0 35px rgba(168, 85, 247, 0.55); }
+        }
+
+        /* Text Animations */
+        @keyframes textShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes textWave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes textRainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .animate-fade {
+            animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-float {
+            animation: floatEffect 4s ease-in-out infinite;
+        }
+
+        .animate-pulse {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        /* Text Animation Classes */
+        .text-anim-shimmer {
+            background: linear-gradient(90deg, var(--text-color) 0%, var(--accent-color) 50%, var(--text-color) 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: textShimmer 3s linear infinite;
+        }
+
+        .text-anim-glow {
+            text-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--accent-color);
+        }
+
+        .text-anim-wave {
+            display: inline-block;
+            animation: textWave 2s ease-in-out infinite;
+        }
+
+        .text-anim-rainbow {
+            background: linear-gradient(90deg, #ff5722, #ffeb3b, #4caf50, #03a9f4, #9c27b0, #ff5722);
+            background-size: 400% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: textShimmer 4s linear infinite, textRainbow 6s linear infinite;
+        }
+
+        /* --- LANDING PAGE --- */
+        #landingPage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(14, 14, 19, 0.65);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            border-radius: 99px;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            background: var(--accent-color);
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-nav-signup {
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.2s, opacity 0.2s;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-nav-signup:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        /* --- MY PAGES SELECTOR BOX (Landing Page) --- */
+        .my-pages-box {
+            background: rgba(14, 14, 19, 0.75);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .my-pages-box h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            opacity: 0.9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 240px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+        }
+
+        .pages-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .pages-list::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .page-item-row {
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            transition: border-color 0.2s;
+        }
+
+        .page-item-row:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .page-item-info {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            flex: 1;
+            min-width: 0;
+            padding-right: 10px;
+        }
+
+        .page-item-info strong {
+            font-size: 13px;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .page-item-info span {
+            font-size: 10px;
+            opacity: 0.4;
+        }
+
+        .page-item-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .mini-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #fff;
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .mini-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .mini-btn.danger:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            opacity: 0.6;
+            max-width: 440px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* --- PROFILE PAGE --- */
+        #profilePage {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            margin: auto;
+        }
+
+        .profile-card {
+            background: rgba(14, 14, 19, var(--card-opacity, 0.75));
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(24px);
+            border-radius: 28px;
+            padding: 32px 24px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+        }
+
+        .username-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+
+        .username {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .verified-badge {
+            background: var(--accent-color);
+            color: #fff;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .description {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            max-width: 340px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .stats-bar {
+            display: flex;
+            width: 100%;
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            justify-content: space-around;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .stat-item:hover {
+            opacity: 0.7;
+        }
+
+        .stat-item:not(:last-child) {
+            border-right: 1px solid var(--card-border);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.4;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .link-btn {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            padding: 13px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .link-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 11px;
+            opacity: 0.3;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            transition: opacity 0.2s;
+        }
+        .footer:hover {
+            opacity: 0.8;
+        }
+
+        /* --- MUSIC WIDGET --- */
+        #musicWidget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(14, 14, 19, 0.85);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            padding: 8px 14px;
+            border-radius: 99px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 40;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-size: 12px;
+        }
+
+        .music-toggle-btn {
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+        .music-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- OWNER FLOATING BAR --- */
+        #ownerBar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(14, 14, 19, 0.85);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            padding: 6px 14px;
+            border-radius: 99px;
+            display: none;
+            gap: 8px;
+            align-items: center;
+            z-index: 50;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .owner-btn {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .owner-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .owner-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* --- AUTH MODAL (Login / Register) --- */
+        #authModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .auth-content {
+            background: #0e0e13;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            padding: 24px;
+            color: #fff;
+            text-align: left;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+        }
+
+        /* --- DASHBOARD MODAL --- */
+        #dashboard {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .dash-content {
+            background: #0e0e13;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+            color: #fff;
+            text-align: left;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+        }
+
+        .dash-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .dash-content::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dash-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .close-icon {
+            font-size: 14px;
+            opacity: 0.4;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .close-icon:hover {
+            opacity: 1;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: #14141a;
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #8a8a93;
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .analytics-card {
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .analytics-card .label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.4;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .analytics-card .val {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .section-title {
+            font-size: 11px;
+            margin: 18px 0 10px 0;
+            opacity: 0.4;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+        }
+
+        .link-analytics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .link-analytic-item {
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 11px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            margin-bottom: 5px;
+            opacity: 0.5;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .upload-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .upload-btn-container {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-upload-file {
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-upload-file:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .upload-btn-container input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .color-picker-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 5px 10px;
+        }
+
+        .color-picker-wrapper input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: transparent;
+            padding: 0;
+        }
+
+        .color-hex-text {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+            width: 100%;
+            font-family: monospace;
+        }
+
+        .dash-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dash-btn {
+            flex: 1;
+            padding: 11px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-close {
+            background: #14141a;
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #fff;
+        }
+
+        .btn-save {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .dash-btn:hover {
+            opacity: 0.85;
+        }
+
+        .link-edit-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .link-edit-row input {
+            flex: 1;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-danger:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* Toast Notification Popup */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #14141a;
+            border: 1px solid var(--accent-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    <audio id="bgMusic" loop preload="auto"></audio>
+    <div id="toast">Link copied to clipboard!</div>
+
+    <!-- LANDING PAGE -->
+    <div id="landingPage">
+        <nav class="navbar">
+            <a href="#" class="nav-logo" id="navLogoText">
+                <span>⚡</span> lixer.lol
+            </a>
+            <div class="nav-right">
+                <button class="btn-nav-signup" onclick="openAuthModal('register')">+ Create Account</button>
+            </div>
+        </nav>
+
+        <!-- SELECT & EDIT YOUR CREATED PAGES BOX -->
+        <div class="my-pages-box">
+            <h3>
+                <span>📂 Created Pages</span>
+                <span style="font-size: 11px; opacity: 0.5; font-weight: normal;" id="pagesCountLabel">0 pages</span>
+            </h3>
+            <div class="pages-list" id="savedPagesList">
+                <!-- Dynamically populated -->
+            </div>
+            <button class="dash-btn btn-save" onclick="openAuthModal('register')" style="width: 100%;">Create New Account & Page</button>
+        </div>
+
+        <div class="hero">
+            <h1>The ultimate bio link platform.</h1>
+            <p>Create and edit stunning custom pages with card transparency, text animations, background images, and secure account authentication.</p>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="profilePage">
+        <div class="profile-card" id="profileCardElement">
+            <div class="avatar-wrapper">
+                <img src="" alt="Avatar" class="avatar" id="viewAvatar">
+            </div>
+            
+            <div class="username-row">
+                <h1 class="username" id="viewUsername"></h1>
+                <span class="verified-badge" id="viewVerified" style="display: none;">✓</span>
+            </div>
+            
+            <p class="description" id="viewBio"></p>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Views</span>
+                    <span class="stat-value" id="viewCount">0</span>
+                </div>
+                <div class="stat-item" onclick="likeProfile()">
+                    <span class="stat-label">Likes</span>
+                    <span class="stat-value" id="likeCount">0</span>
+                </div>
+            </div>
+
+            <div class="links-container" id="viewLinks"></div>
+        </div>
+        <div class="footer" onclick="goHome()" id="footerText">powered by guns.lol</div>
+    </div>
+
+    <!-- BACKGROUND MUSIC FLOATING WIDGET -->
+    <div id="musicWidget">
+        <button class="music-toggle-btn" id="musicToggleBtn" onclick="toggleBackgroundMusic()">▶</button>
+        <span id="musicLabel" style="max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.8;">Background Music</span>
+    </div>
+
+    <!-- OWNER BAR -->
+    <div id="ownerBar">
+        <span style="font-size: 11px; font-weight: 600; opacity: 0.6;" id="ownerBarLabel">Owner Mode</span>
+        <button class="owner-btn primary" id="ownerDashboardBtn" onclick="promptLoginForDashboard()">Dashboard & Edit</button>
+        <button class="owner-btn" onclick="shareCurrentPage()">Share Link</button>
+        <button class="owner-btn" onclick="goHome()">Home</button>
+    </div>
+
+    <!-- AUTH MODAL (Register / Login) -->
+    <div id="authModal">
+        <div class="auth-content">
+            <div class="dash-header">
+                <h2 id="authModalTitle">Create Account</h2>
+                <span class="close-icon" onclick="closeAuthModal()">✕</span>
+            </div>
+            
+            <div class="form-group" id="authIdGroup">
+                <label>Username / Page ID</label>
+                <input type="text" id="authIdInput" placeholder="e.g. johndoe">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="authEmailInput" placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="authPasswordInput" placeholder="Enter secure password">
+            </div>
+
+            <div class="dash-btns">
+                <button class="dash-btn btn-close" onclick="toggleAuthMode()" id="authSwitchModeBtn">Log In Instead</button>
+                <button class="dash-btn btn-save" id="authSubmitBtn" onclick="handleAuthSubmit()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD MODAL -->
+    <div id="dashboard">
+        <div class="dash-content">
+            <div class="dash-header">
+                <h2 id="dashTitleText">Page Dashboard & Editor</h2>
+                <span class="close-icon" onclick="closeDashboard()">✕</span>
+            </div>
+            
+            <div class="tab-buttons" id="dashTabButtons">
+                <button class="tab-btn active" onclick="switchTab('analyticsTab', this)">Analytics</button>
+                <button class="tab-btn" onclick="switchTab('settingsTab', this)">Edit Page</button>
+            </div>
+
+            <!-- ANALYTICS TAB -->
+            <div id="analyticsTab" class="tab-pane active">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="label">Total Views</div>
+                        <div class="val" id="dashTotalViews">0</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="label">Total Likes</div>
+                        <div class="val" id="dashTotalLikes">0</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="label">Total Clicks</div>
+                        <div class="val" id="dashTotalClicks">0</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Link Clicks Breakdown</div>
+                <div class="link-analytics-list" id="dashLinkClicksList"></div>
+                
+                <div style="display: flex; gap: 8px; margin-top: 10px;" id="dashActionButtonsRow">
+                    <button class="dash-btn btn-save" onclick="shareCurrentPage()" style="flex: 1;">🔗 Share Page Link</button>
+                    <button class="dash-btn btn-close" onclick="switchTab('settingsTab', document.querySelectorAll('.tab-btn')[1])" style="flex: 1;">✏️ Edit Page Now</button>
+                </div>
+            </div>
+
+            <!-- SETTINGS TAB (EDIT PAGE) -->
+            <div id="settingsTab" class="tab-pane">
+                <div class="form-group">
+                    <label>Profile URL ID / Username (Locked)</label>
+                    <input type="text" id="editId" disabled style="opacity: 0.6; cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="editUsername" placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label>Description / Bio</label>
+                    <textarea id="editBio" rows="3" placeholder="Write bio..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Card Animation Style</label>
+                    <select id="editAnimation">
+                        <option value="none">None (Static)</option>
+                        <option value="animate-fade">Fade In & Scale</option>
+                        <option value="animate-float">Floating Levitation</option>
+                        <option value="animate-pulse">Glowing Pulse</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Username Text Animation Style</label>
+                    <select id="editTextAnimation">
+                        <option value="none">None (Static)</option>
+                        <option value="text-anim-shimmer">Shimmer Color Wave</option>
+                        <option value="text-anim-glow">Neon Glow Pulse</option>
+                        <option value="text-anim-wave">Floating Wave Bounce</option>
+                        <option value="text-anim-rainbow">Rainbow Cycle</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Card Transparency (0 = Fully Clear, 1 = Solid)</label>
+                    <input type="number" id="editCardOpacity" step="0.05" min="0" max="1" value="0.75">
+                </div>
+
+                <div class="form-group">
+                    <label>Show Verified Badge</label>
+                    <select id="editVerified">
+                        <option value="false">Hidden</option>
+                        <option value="true">Visible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Font Family Style</label>
+                    <select id="editFont">
+                        <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Default)</option>
+                        <option value="'Inter', sans-serif">Inter</option>
+                        <option value="'Poppins', sans-serif">Poppins</option>
+                        <option value="'Outfit', sans-serif">Outfit</option>
+                        <option value="'JetBrains Mono', monospace">JetBrains Mono (Monospace)</option>
+                        <option value="'Cinzel', serif">Cinzel (Serif)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Background Music (MP3 URL or File Upload)</label>
+                    <div class="upload-row">
+                        <input type="text" id="editMusicUrl" placeholder="https://... or upload audio">
+                        <div class="upload-btn-container">
+                            <button class="btn-upload-file">Upload</button>
+                            <input type="file" accept="audio/*" onchange="handleAudioUpload(event, 'editMusicUrl')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Avatar Image (URL or Upload File)</label>
+                    <div class="upload-row">
+                        <input type="text" id="editAvatar" placeholder="https://...">
+                        <div class="upload-btn-container">
+                            <button class="btn-upload-file">Upload</button>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'editAvatar')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Background Image (URL or Upload File)</label>
+                    <div class="upload-row">
+                        <input type="text" id="editBgImage" placeholder="https://...">
+                        <div class="upload-btn-container">
+                            <button class="btn-upload-file">Upload</button>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'editBgImage')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Platform/Brand Name (Footer & Navbar)</label>
+                    <input type="text" id="editBrandName" placeholder="guns.lol">
+                </div>
+
+                <div class="form-group">
+                    <label>Background Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="editBgColor" value="#0b0b0e" oninput="document.getElementById('bgHex').value = this.value">
+                        <input type="text" id="bgHex" class="color-hex-text" value="#0b0b0e" oninput="if(/^#[0-9A-F]{6}$/i.test(this.value)) document.getElementById('editBgColor').value = this.value">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Accent Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="editAccentColor" value="#a855f7" oninput="document.getElementById('accentHex').value = this.value">
+                        <input type="text" id="accentHex" class="color-hex-text" value="#a855f7" oninput="if(/^#[0-9A-F]{6}$/i.test(this.value)) document.getElementById('editAccentColor').value = this.value">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Text Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="editTextColor" value="#ffffff" oninput="document.getElementById('textHex').value = this.value">
+                        <input type="text" id="textHex" class="color-hex-text" value="#ffffff" oninput="if(/^#[0-9A-F]{6}$/i.test(this.value)) document.getElementById('editTextColor').value = this.value">
+                    </div>
+                </div>
+
+                <div class="section-title">Custom Links</div>
+                <div id="editLinksContainer"></div>
+                <button class="dash-btn btn-close" onclick="addLinkRow('', '', 0)" style="width: 100%; margin-top: 6px;">+ Add Link</button>
+            </div>
+
+            <div class="dash-btns" id="dashFooterButtons">
+                <button class="dash-btn btn-close" onclick="closeDashboard()">Cancel</button>
+                <button class="dash-btn btn-save" onclick="saveProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultConfig = {
+            id: "",
+            email: "",
+            password: "",
+            username: "myname",
+            bio: "",
+            avatar: "",
+            animation: "none",
+            textAnimation: "none",
+            cardOpacity: 0.75,
+            verified: false,
+            font: "'Plus Jakarta Sans', sans-serif",
+            musicUrl: "",
+            bgImage: "",
+            bgColor: "#0b0b0e",
+            accentColor: "#a855f7",
+            textColor: "#ffffff",
+            brandName: "Lixer.LoL",
+            views: 0,
+            likes: 0,
+            links: []
+        };
+
+        let authMode = 'register'; // 'register' or 'login'
+        let pendingDashboardId = null;
+
+        // Automatically clear all test profiles and storage items on initial script execution
+        function clearAllTestProfiles() {
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && (key.startsWith('lixer_profile_') || key.startsWith('lixer_viewed_') || key.startsWith('lixer_liked_'))) {
+                    keysToRemove.push(key);
+                }
+            }
+            keysToRemove.forEach(k => localStorage.removeItem(k));
+        }
+        clearAllTestProfiles();
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function playClickSound() {
+            const sound = document.getElementById('clickSound');
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.classList.contains('footer') || e.target.closest('.stat-item') || e.target.closest('.page-item-row')) {
+                playClickSound();
+            }
+        });
+
+        function handleImageUpload(event, inputId) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(inputId).value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleAudioUpload(event, inputId) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(inputId).value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function getAllCreatedPages() {
+            let list = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('lixer_profile_')) {
+                    try {
+                        const data = JSON.parse(localStorage.getItem(key));
+                        if (data && data.id) {
+                            list.push(data);
+                        }
+                    } catch(e) {}
+                }
+            }
+            return list;
+        }
+
+        function renderLandingPagesList() {
+            const container = document.getElementById('savedPagesList');
+            const pages = getAllCreatedPages();
+            container.innerHTML = '';
+
+            document.getElementById('pagesCountLabel').textContent = `${pages.length} page${pages.length === 1 ? '' : 's'}`;
+
+            if (pages.length === 0) {
+                container.innerHTML = '<div style="font-size: 12px; opacity: 0.4; text-align: center; padding: 12px;">No pages created yet. Click below to start!</div>';
+                return;
+            }
+
+            pages.forEach(page => {
+                const row = document.createElement('div');
+                row.className = 'page-item-row';
+                
+                const fullShareUrl = window.location.origin + window.location.pathname + '#' + page.id;
+
+                row.innerHTML = `
+                    <div class="page-item-info" onclick="window.location.hash='${page.id}'">
+                        <strong>@${page.id}</strong>
+                        <span>${page.username || 'Unnamed'} • ${page.views || 0} views</span>
+                    </div>
+                    <div class="page-item-actions">
+                        <button class="mini-btn" onclick="window.location.hash='${page.id}'; setTimeout(promptLoginForDashboard, 100);" title="Edit Page">Edit</button>
+                        <button class="mini-btn" onclick="navigator.clipboard.writeText('${fullShareUrl}'); showToast('Copied share link for @${page.id}!');" title="Share Link">Share</button>
+                        <button class="mini-btn danger" onclick="promptDeletePage('${page.id}')" title="Delete Page">✕</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function promptDeletePage(pageId) {
+            const data = loadProfileData(pageId);
+            if (!data) return;
+            const email = prompt(`Enter account email for '@${pageId}' to delete:`);
+            if (!email) return;
+            const password = prompt(`Enter account password for '@${pageId}':`);
+            if (!password) return;
+
+            if (email.trim().toLowerCase() === data.email.toLowerCase() && password === data.password) {
+                localStorage.removeItem(`guns_profile_${pageId}`);
+                showToast(`Deleted page @${pageId}`);
+                renderLandingPagesList();
+            } else {
+                alert("Incorrect email or password!");
+            }
+        }
+
+        function openAuthModal(mode) {
+            authMode = mode;
+            const titleEl = document.getElementById('authModalTitle');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const switchBtn = document.getElementById('authSwitchModeBtn');
+            const idGroup = document.getElementById('authIdGroup');
+
+            if (authMode === 'register') {
+                titleEl.textContent = "Create Account & Page";
+                submitBtn.textContent = "Create Account";
+                switchBtn.textContent = "Log In Instead";
+                idGroup.style.display = 'block';
+            } else {
+                titleEl.textContent = "Account Login";
+                submitBtn.textContent = "Log In";
+                switchBtn.textContent = "Create New Account Instead";
+                idGroup.style.display = 'none';
+            }
+            document.getElementById('authModal').style.display = 'flex';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function toggleAuthMode() {
+            openAuthModal(authMode === 'register' ? 'login' : 'register');
+        }
+
+        function handleAuthSubmit() {
+            const email = document.getElementById('authEmailInput').value.trim();
+            const password = document.getElementById('authPasswordInput').value;
+
+            if (!email || !password) {
+                alert("Please fill in both email and password!");
+                return;
+            }
+
+            if (authMode === 'register') {
+                const rawId = document.getElementById('authIdInput').value.trim();
+                const cleanId = rawId.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+                if (!cleanId) {
+                    alert("Please enter a valid username/ID!");
+                    return;
+                }
+
+                if (localStorage.getItem(`guns_profile_${cleanId}`)) {
+                    alert("This username ID is already taken. Choose another or log in.");
+                    return;
+                }
+
+                const newPage = JSON.parse(JSON.stringify(defaultConfig));
+                newPage.id = cleanId;
+                newPage.email = email;
+                newPage.password = password;
+                newPage.username = cleanId;
+                newPage.bio = "Welcome to my new page!";
+
+                localStorage.setItem(`guns_profile_${cleanId}`, JSON.stringify(newPage));
+                closeAuthModal();
+                window.location.hash = cleanId;
+                showToast("Account created successfully!");
+            } else {
+                const hash = window.location.hash.replace('#', '');
+                const targetId = pendingDashboardId || hash;
+                if (!targetId) {
+                    alert("Please navigate to a profile page first to log in.");
+                    closeAuthModal();
+                    return;
+                }
+
+                const data = loadProfileData(targetId);
+                if (!data) {
+                    alert("Profile not found.");
+                    return;
+                }
+
+                if (email.toLowerCase() === data.email.toLowerCase() && password === data.password) {
+                    closeAuthModal();
+                    pendingDashboardId = null;
+                    openDashboardModal(data);
+                } else {
+                    alert("Incorrect email or password!");
+                }
+            }
+        }
+
+        function loadProfileData(hashId) {
+            const key = `guns_profile_${hashId}`;
+            let data = JSON.parse(localStorage.getItem(key));
+            return data;
+        }
+
+        function goHome() {
+            window.location.hash = '';
+        }
+
+        function shareCurrentPage() {
+            const hash = window.location.hash.replace('#', '');
+            if (!hash) return;
+            const fullUrl = window.location.href;
+            navigator.clipboard.writeText(fullUrl).then(() => {
+                showToast("Page link copied to clipboard! Share it with your friends.");
+            }).catch(() => {
+                prompt("Copy your page link:", fullUrl);
+            });
+        }
+
+        function promptLoginForDashboard() {
+            const hash = window.location.hash.replace('#', '');
+            if (!hash) return;
+            pendingDashboardId = hash;
+            
+            authMode = 'login';
+            document.getElementById('authModalTitle').textContent = `Log in to edit @${hash}`;
+            document.getElementById('authSubmitBtn').textContent = "Verify & Open Dashboard";
+            document.getElementById('authSwitchModeBtn').textContent = "Cancel";
+            document.getElementById('authIdGroup').style.display = 'none';
+            document.getElementById('authEmailInput').value = '';
+            document.getElementById('authPasswordInput').value = '';
+            document.getElementById('authModal').style.display = 'flex';
+        }
+
+        function initApp() {
+            const hash = window.location.hash.replace('#', '');
+            const landingPage = document.getElementById('landingPage');
+            const profilePage = document.getElementById('profilePage');
+            const ownerBar = document.getElementById('ownerBar');
+            const musicWidget = document.getElementById('musicWidget');
+
+            if (!hash) {
+                landingPage.style.display = 'flex';
+                profilePage.style.display = 'none';
+                ownerBar.style.display = 'none';
+                musicWidget.style.display = 'none';
+                document.body.style.backgroundImage = 'none';
+                document.documentElement.style.setProperty('--bg-color', '#0b0b0e');
+                document.documentElement.style.setProperty('--accent-color', '#a855f7');
+                document.documentElement.style.setProperty('--text-color', '#ffffff');
+                document.documentElement.style.setProperty('--font-family', "'Plus Jakarta Sans', sans-serif");
+                document.documentElement.style.setProperty('--card-opacity', '0.75');
+                
+                const bgAudio = document.getElementById('bgMusic');
+                bgAudio.pause();
+
+                renderLandingPagesList();
+            } else {
+                const data = loadProfileData(hash);
+                if (!data) {
+                    alert("Page not found!");
+                    window.location.hash = '';
+                    return;
+                }
+
+                landingPage.style.display = 'none';
+                profilePage.style.display = 'flex';
+                renderProfile(data);
+                ownerBar.style.display = 'flex';
+            }
+        }
+
+        function renderProfile(data) {
+            const sessionKeyViewed = `guns_viewed_${data.id}`;
+            if (!sessionStorage.getItem(sessionKeyViewed)) {
+                data.views = (data.views || 0) + 1;
+                sessionStorage.setItem(sessionKeyViewed, 'true');
+                localStorage.setItem(`guns_profile_${data.id}`, JSON.stringify(data));
+            }
+
+            document.documentElement.style.setProperty('--bg-color', data.bgColor);
+            document.documentElement.style.setProperty('--accent-color', data.accentColor);
+            document.documentElement.style.setProperty('--text-color', data.textColor);
+            document.documentElement.style.setProperty('--font-family', data.font || "'Plus Jakarta Sans', sans-serif");
+            document.documentElement.style.setProperty('--card-opacity', data.cardOpacity !== undefined ? data.cardOpacity : 0.75);
+            
+            if (data.bgImage) {
+                document.body.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('${data.bgImage}')`;
+            } else {
+                document.body.style.backgroundImage = 'none';
+            }
+
+            const profileCard = document.getElementById('profileCardElement');
+            profileCard.className = 'profile-card';
+            if (data.animation && data.animation !== 'none') {
+                profileCard.classList.add(data.animation);
+            }
+
+            const avatarEl = document.getElementById('viewAvatar');
+            if (data.avatar) {
+                avatarEl.src = data.avatar;
+                avatarEl.style.display = 'block';
+            } else {
+                avatarEl.style.display = 'none';
+            }
+
+            const usernameEl = document.getElementById('viewUsername');
+            usernameEl.textContent = data.username;
+            usernameEl.className = 'username';
+            if (data.textAnimation && data.textAnimation !== 'none') {
+                usernameEl.classList.add(data.textAnimation);
+            }
+
+            document.getElementById('viewBio').textContent = data.bio;
+            document.getElementById('viewCount').textContent = (data.views || 0).toLocaleString();
+            document.getElementById('likeCount').textContent = (data.likes || 0).toLocaleString();
+
+            const verifiedBadge = document.getElementById('viewVerified');
+            if (data.verified) {
+                verifiedBadge.style.display = 'flex';
+            } else {
+                verifiedBadge.style.display = 'none';
+            }
+
+            const brand = data.brandName || 'lixer.lol';
+            document.getElementById('footerText').textContent = `powered by ${brand}`;
+
+            const musicWidget = document.getElementById('musicWidget');
+            const bgAudio = document.getElementById('bgMusic');
+            if (data.musicUrl) {
+                if (bgAudio.src !== data.musicUrl) {
+                    bgAudio.src = data.musicUrl;
+                    bgAudio.load();
+                }
+                musicWidget.style.display = 'flex';
+            } else {
+                bgAudio.pause();
+                bgAudio.src = '';
+                musicWidget.style.display = 'none';
+            }
+
+            const linksContainer = document.getElementById('viewLinks');
+            linksContainer.innerHTML = '';
+            
+            if (data.links && data.links.length > 0) {
+                data.links.forEach((link, index) => {
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.className = 'link-btn';
+                    a.target = '_blank';
+                    a.textContent = link.name;
+                    a.onclick = () => {
+                        incrementLinkClick(data.id, index);
+                    };
+                    linksContainer.appendChild(a);
+                });
+            }
+        }
+
+        function toggleBackgroundMusic() {
+            const bgAudio = document.getElementById('bgMusic');
+            const toggleBtn = document.getElementById('musicToggleBtn');
+            const musicLabel = document.getElementById('musicLabel');
+
+            if (bgAudio.paused) {
+                bgAudio.play().then(() => {
+                    toggleBtn.textContent = '❚❚';
+                    musicLabel.textContent = 'Playing Audio';
+                }).catch(() => {
+                    musicLabel.textContent = 'Click to Play';
+                });
+            } else {
+                bgAudio.pause();
+                toggleBtn.textContent = '▶';
+                musicLabel.textContent = 'Paused';
+            }
+        }
+
+        function incrementLinkClick(profileId, index) {
+            const data = loadProfileData(profileId);
+            if (data && data.links[index]) {
+                data.links[index].clicks = (data.links[index].clicks || 0) + 1;
+                localStorage.setItem(`Lixer_profile_${profileId}`, JSON.stringify(data));
+            }
+        }
+
+        function likeProfile() {
+            const hash = window.location.hash.replace('#', '');
+            const data = loadProfileData(hash);
+            if (!data) return;
+
+            const sessionKeyLiked = `guns_liked_${data.id}`;
+            if (!sessionStorage.getItem(sessionKeyLiked)) {
+                data.likes = (data.likes || 0) + 1;
+                sessionStorage.setItem(sessionKeyLiked, 'true');
+                localStorage.setItem(`guns_profile_${data.id}`, JSON.stringify(data));
+                document.getElementById('likeCount').textContent = data.likes.toLocaleString();
+            }
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function openDashboardModal(data) {
+            document.getElementById('dashTotalViews').textContent = (data.views || 0).toLocaleString();
+            document.getElementById('dashTotalLikes').textContent = (data.likes || 0).toLocaleString();
+            
+            let totalClicks = 0;
+            const clickListContainer = document.getElementById('dashLinkClicksList');
+            clickListContainer.innerHTML = '';
+            
+            if (!data.links || data.links.length === 0) {
+                clickListContainer.innerHTML = '<div style="font-size: 11px; opacity: 0.4; text-align: center; padding: 10px;">No links added yet</div>';
+            } else {
+                data.links.forEach(link => {
+                    const clicks = link.clicks || 0;
+                    totalClicks += clicks;
+                    const item = document.createElement('div');
+                    item.className = 'link-analytic-item';
+                    item.innerHTML = `<span>🔗 ${link.name}</span><strong style="color: var(--accent-color);">${clicks} clicks</strong>`;
+                    clickListContainer.appendChild(item);
+                });
+            }
+            document.getElementById('dashTotalClicks').textContent = totalClicks.toLocaleString();
+
+            document.getElementById('editId').value = data.id || '';
+            document.getElementById('editUsername').value = data.username || '';
+            document.getElementById('editBio').value = data.bio || '';
+            document.getElementById('editAnimation').value = data.animation || 'none';
+            document.getElementById('editTextAnimation').value = data.textAnimation || 'none';
+            document.getElementById('editCardOpacity').value = data.cardOpacity !== undefined ? data.cardOpacity : 0.75;
+            document.getElementById('editVerified').value = data.verified ? 'true' : 'false';
+            document.getElementById('editFont').value = data.font || "'Plus Jakarta Sans', sans-serif";
+            document.getElementById('editMusicUrl').value = data.musicUrl || '';
+            document.getElementById('editAvatar').value = data.avatar || '';
+            document.getElementById('editBgImage').value = data.bgImage || '';
+            document.getElementById('editBrandName').value = data.brandName || 'guns.lol';
+            
+            document.getElementById('editBgColor').value = data.bgColor || '#0b0b0e';
+            document.getElementById('bgHex').value = data.bgColor || '#0b0b0e';
+            document.getElementById('editAccentColor').value = data.accentColor || '#a855f7';
+            document.getElementById('accentHex').value = data.accentColor || '#a855f7';
+            document.getElementById('editTextColor').value = data.textColor || '#ffffff';
+            document.getElementById('textHex').value = data.textColor || '#ffffff';
+
+            const linksEditContainer = document.getElementById('editLinksContainer');
+            linksEditContainer.innerHTML = '';
+            if (data.links) {
+                data.links.forEach(link => {
+                    addLinkRow(link.name, link.url, link.clicks || 0);
+                });
+            }
+
+            document.getElementById('dashboard').style.display = 'flex';
+        }
+
+        function closeDashboard() {
+            document.getElementById('dashboard').style.display = 'none';
+        }
+
+        function addLinkRow(name = '', url = '', clicks = 0) {
+            const container = document.getElementById('editLinksContainer');
+            const row = document.createElement('div');
+            row.className = 'link-edit-row';
+            row.dataset.clicks = clicks;
+            row.innerHTML = `
+                <input type="text" placeholder="Title" value="${name}" class="link-name">
+                <input type="text" placeholder="https://..." value="${url}" class="link-url">
+                <button class="btn-danger" onclick="this.parentElement.remove()">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function saveProfile() {
+            const profileId = window.location.hash.replace('#', '');
+            const existingData = loadProfileData(profileId);
+            if (!existingData) return;
+            
+            const linkRows = document.querySelectorAll('.link-edit-row');
+            const links = [];
+            linkRows.forEach(row => {
+                const name = row.querySelector('.link-name').value.trim();
+                const url = row.querySelector('.link-url').value.trim();
+                const clicks = parseInt(row.dataset.clicks) || 0;
+                if (name && url) {
+                    links.push({ name, url, clicks });
+                }
+            });
+
+            existingData.username = document.getElementById('editUsername').value;
+            existingData.bio = document.getElementById('editBio').value;
+            existingData.animation = document.getElementById('editAnimation').value;
+            existingData.textAnimation = document.getElementById('editTextAnimation').value;
+            existingData.cardOpacity = parseFloat(document.getElementById('editCardOpacity').value) || 0.75;
+            existingData.verified = document.getElementById('editVerified').value === 'true';
+            existingData.font = document.getElementById('editFont').value;
+            existingData.musicUrl = document.getElementById('editMusicUrl').value;
+            existingData.avatar = document.getElementById('editAvatar').value;
+            existingData.bgImage = document.getElementById('editBgImage').value;
+            existingData.brandName = document.getElementById('editBrandName').value;
+            existingData.bgColor = document.getElementById('editBgColor').value;
+            existingData.accentColor = document.getElementById('editAccentColor').value;
+            existingData.textColor = document.getElementById('editTextColor').value;
+            existingData.links = links;
+
+            localStorage.setItem(`guns_profile_${profileId}`, JSON.stringify(existingData));
+
+            closeDashboard();
+            initApp();
+            showToast("Changes saved successfully!");
+        }
+
+        window.addEventListener('hashchange', initApp);
+        window.onload = initApp;
+    </script>
+</body>
+</html>
